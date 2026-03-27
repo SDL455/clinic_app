@@ -124,18 +124,19 @@ class ProfileScreen extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 3),
                       ),
-                      child: customer.image != null
-                          ? ClipOval(
-                              child: Image.network(
-                                customer.image!,
-                                fit: BoxFit.cover,
+                      child:
+                          customer.image != null
+                              ? ClipOval(
+                                child: Image.network(
+                                  customer.image!,
+                                  fit: BoxFit.cover,
+                                ),
+                              )
+                              : const Icon(
+                                Iconsax.user,
+                                size: 40,
+                                color: AppColors.primary,
                               ),
-                            )
-                          : const Icon(
-                              Iconsax.user,
-                              size: 40,
-                              color: AppColors.primary,
-                            ),
                     ),
                     const SizedBox(height: 12),
                     // Name
@@ -332,15 +333,16 @@ class ProfileScreen extends StatelessWidget {
         title,
         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
       ),
-      subtitle: subtitle != null
-          ? Text(
-              subtitle,
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.textSecondary,
-              ),
-            )
-          : null,
+      subtitle:
+          subtitle != null
+              ? Text(
+                subtitle,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
+              )
+              : null,
       trailing: const Icon(
         Iconsax.arrow_right_3,
         size: 16,

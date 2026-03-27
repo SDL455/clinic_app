@@ -59,7 +59,7 @@ class HomeScreen extends StatelessWidget {
                               controller.clinicInfo.value?.subtitle ??
                                   'ຍິນດີຕ້ອນຮັບ',
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.9),
+                                color: Colors.white.withValues(alpha: 0.9),
                                 fontSize: 14,
                               ),
                             ),
@@ -112,7 +112,9 @@ class HomeScreen extends StatelessWidget {
                                 gradient: AppColors.heroGradient,
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppColors.secondary.withOpacity(0.3),
+                                    color: AppColors.secondary.withValues(
+                                      alpha: 0.3,
+                                    ),
                                     blurRadius: 20,
                                     offset: const Offset(0, 10),
                                   ),
@@ -140,7 +142,7 @@ class HomeScreen extends StatelessWidget {
                                         begin: Alignment.centerLeft,
                                         end: Alignment.centerRight,
                                         colors: [
-                                          Colors.black.withOpacity(0.7),
+                                          Colors.black.withValues(alpha: 0.7),
                                           Colors.transparent,
                                         ],
                                       ),
@@ -190,8 +192,8 @@ class HomeScreen extends StatelessWidget {
                                           Text(
                                             promo.description!,
                                             style: TextStyle(
-                                              color: Colors.white.withOpacity(
-                                                0.8,
+                                              color: Colors.white.withValues(
+                                                alpha: 0.8,
                                               ),
                                               fontSize: 12,
                                             ),
@@ -217,7 +219,7 @@ class HomeScreen extends StatelessWidget {
                             dotHeight: 8,
                             dotWidth: 8,
                             activeDotColor: AppColors.primary,
-                            dotColor: AppColors.primary.withOpacity(0.2),
+                            dotColor: AppColors.primary.withValues(alpha: 0.2),
                           ),
                         ),
                       ),
@@ -254,7 +256,7 @@ class HomeScreen extends StatelessWidget {
                                     height: 60,
                                     decoration: BoxDecoration(
                                       color: colors[index % colors.length]
-                                          .withOpacity(0.1),
+                                          .withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Icon(

@@ -120,9 +120,10 @@ class ProductsScreen extends StatelessWidget {
 
                     return ProductCard(
                       product: controller.products[index],
-                      onTap: () => Get.toNamed(
-                        '/product/${controller.products[index].id}',
-                      ),
+                      onTap:
+                          () => Get.toNamed(
+                            '/product/${controller.products[index].id}',
+                          ),
                     );
                   },
                 ),
@@ -161,48 +162,49 @@ class ProductsScreen extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'ຄົ້ນຫາສິນຄ້າ',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                autofocus: true,
-                decoration: InputDecoration(
-                  hintText: 'ພິມຊື່ສິນຄ້າ...',
-                  prefixIcon: const Icon(Iconsax.search_normal),
-                  suffixIcon: IconButton(
-                    onPressed: () {
-                      controller.search('');
+      builder:
+          (context) => Container(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewInsets.bottom,
+            ),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'ຄົ້ນຫາສິນຄ້າ',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      hintText: 'ພິມຊື່ສິນຄ້າ...',
+                      prefixIcon: const Icon(Iconsax.search_normal),
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          controller.search('');
+                          Get.back();
+                        },
+                        icon: const Icon(Iconsax.close_circle),
+                      ),
+                    ),
+                    onSubmitted: (value) {
+                      controller.search(value);
                       Get.back();
                     },
-                    icon: const Icon(Iconsax.close_circle),
                   ),
-                ),
-                onSubmitted: (value) {
-                  controller.search(value);
-                  Get.back();
-                },
+                  const SizedBox(height: 20),
+                ],
               ),
-              const SizedBox(height: 20),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -210,63 +212,67 @@ class ProductsScreen extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      builder:
+          (context) => Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'ກອງຕາມໝວດໝູ່',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'ກອງຕາມໝວດໝູ່',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          controller.clearFilters();
+                          Get.back();
+                        },
+                        child: const Text('ລ້າງ'),
+                      ),
+                    ],
                   ),
-                  TextButton(
-                    onPressed: () {
-                      controller.clearFilters();
-                      Get.back();
-                    },
-                    child: const Text('ລ້າງ'),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _buildFilterOption(
+                        'ທັງໝົດ',
+                        controller.selectedCategoryId.value == null,
+                        () {
+                          controller.filterByCategory(null);
+                          Get.back();
+                        },
+                      ),
+                      ...controller.categories.map(
+                        (category) => _buildFilterOption(
+                          category.name,
+                          controller.selectedCategoryId.value == category.id,
+                          () {
+                            controller.filterByCategory(category.id);
+                            Get.back();
+                          },
+                        ),
+                      ),
+                    ],
                   ),
+                  const SizedBox(height: 20),
                 ],
               ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  _buildFilterOption(
-                    'ທັງໝົດ',
-                    controller.selectedCategoryId.value == null,
-                    () {
-                      controller.filterByCategory(null);
-                      Get.back();
-                    },
-                  ),
-                  ...controller.categories.map(
-                    (category) => _buildFilterOption(
-                      category.name,
-                      controller.selectedCategoryId.value == category.id,
-                      () {
-                        controller.filterByCategory(category.id);
-                        Get.back();
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 

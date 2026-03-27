@@ -46,38 +46,42 @@ class _ServicesScreenState extends State<ServicesScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
       ),
-      body: isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : services.isEmpty
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Iconsax.health, size: 64, color: AppColors.textLight),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'ບໍ່ພົບບໍລິການ',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: AppColors.textSecondary,
+      body:
+          isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : services.isEmpty
+              ? Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Iconsax.health, size: 64, color: AppColors.textLight),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'ບໍ່ພົບບໍລິການ',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
+              )
+              : RefreshIndicator(
+                onRefresh: loadServices,
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: services.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: ServiceCard(
+                        service: services[index],
+                        onTap: () {},
+                      ),
+                    );
+                  },
+                ),
               ),
-            )
-          : RefreshIndicator(
-              onRefresh: loadServices,
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: services.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: ServiceCard(service: services[index], onTap: () {}),
-                  );
-                },
-              ),
-            ),
     );
   }
 }

@@ -27,15 +27,19 @@ class CartScreen extends StatelessWidget {
           icon: const Icon(Iconsax.arrow_left),
         ),
         actions: [
-          Obx(() => cartController.items.isNotEmpty
-              ? TextButton(
-                  onPressed: () => _showClearCartDialog(context, cartController),
-                  child: const Text(
-                    'ລ້າງ',
-                    style: TextStyle(color: AppColors.error),
-                  ),
-                )
-              : const SizedBox()),
+          Obx(
+            () =>
+                cartController.items.isNotEmpty
+                    ? TextButton(
+                      onPressed:
+                          () => _showClearCartDialog(context, cartController),
+                      child: const Text(
+                        'ລ້າງ',
+                        style: TextStyle(color: AppColors.error),
+                      ),
+                    )
+                    : const SizedBox(),
+          ),
         ],
       ),
       body: Obx(() {
@@ -47,7 +51,7 @@ class CartScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.1),
+                    color: AppColors.primary.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -100,7 +104,7 @@ class CartScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -111,33 +115,36 @@ class CartScreen extends StatelessWidget {
                         // Image
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
-                          child: item.image != null && item.image!.isNotEmpty
-                              ? CachedNetworkImage(
-                                  imageUrl: '${ApiConfig.baseUrl}${item.image}',
-                                  width: 80,
-                                  height: 80,
-                                  fit: BoxFit.cover,
-                                  errorWidget: (_, __, ___) => Container(
+                          child:
+                              item.image != null && item.image!.isNotEmpty
+                                  ? CachedNetworkImage(
+                                    imageUrl:
+                                        '${ApiConfig.baseUrl}${item.image}',
+                                    width: 80,
+                                    height: 80,
+                                    fit: BoxFit.cover,
+                                    errorWidget:
+                                        (_, __, ___) => Container(
+                                          width: 80,
+                                          height: 80,
+                                          color: AppColors.surfaceVariant,
+                                          child: const Icon(
+                                            Iconsax.box,
+                                            color: AppColors.textLight,
+                                          ),
+                                        ),
+                                  )
+                                  : Container(
                                     width: 80,
                                     height: 80,
                                     color: AppColors.surfaceVariant,
-                                    child: const Icon(
-                                      Iconsax.box,
+                                    child: Icon(
+                                      item.type.name == 'product'
+                                          ? Iconsax.box
+                                          : Iconsax.health,
                                       color: AppColors.textLight,
                                     ),
                                   ),
-                                )
-                              : Container(
-                                  width: 80,
-                                  height: 80,
-                                  color: AppColors.surfaceVariant,
-                                  child: Icon(
-                                    item.type.name == 'product' 
-                                        ? Iconsax.box 
-                                        : Iconsax.health,
-                                    color: AppColors.textLight,
-                                  ),
-                                ),
                         ),
                         const SizedBox(width: 12),
 
@@ -172,10 +179,11 @@ class CartScreen extends StatelessWidget {
                                 children: [
                                   _buildQuantityButton(
                                     icon: Iconsax.minus,
-                                    onTap: () => cartController.updateQuantity(
-                                      index,
-                                      item.quantity - 1,
-                                    ),
+                                    onTap:
+                                        () => cartController.updateQuantity(
+                                          index,
+                                          item.quantity - 1,
+                                        ),
                                   ),
                                   Container(
                                     width: 40,
@@ -190,10 +198,11 @@ class CartScreen extends StatelessWidget {
                                   ),
                                   _buildQuantityButton(
                                     icon: Iconsax.add,
-                                    onTap: () => cartController.updateQuantity(
-                                      index,
-                                      item.quantity + 1,
-                                    ),
+                                    onTap:
+                                        () => cartController.updateQuantity(
+                                          index,
+                                          item.quantity + 1,
+                                        ),
                                   ),
                                   const Spacer(),
                                   Text(
@@ -236,7 +245,7 @@ class CartScreen extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 20,
                     offset: const Offset(0, -5),
                   ),
@@ -372,11 +381,7 @@ class CartScreen extends StatelessWidget {
           color: AppColors.surfaceVariant,
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Icon(
-          icon,
-          size: 16,
-          color: AppColors.textPrimary,
-        ),
+        child: Icon(icon, size: 16, color: AppColors.textPrimary),
       ),
     );
   }
@@ -384,27 +389,27 @@ class CartScreen extends StatelessWidget {
   void _showClearCartDialog(BuildContext context, CartController controller) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('ລ້າງກະຕ່າ'),
-        content: const Text('ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລ້າງກະຕ່າທັງໝົດ?'),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: const Text('ຍົກເລີກ'),
+      builder:
+          (context) => AlertDialog(
+            title: const Text('ລ້າງກະຕ່າ'),
+            content: const Text('ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລ້າງກະຕ່າທັງໝົດ?'),
+            actions: [
+              TextButton(
+                onPressed: () => Get.back(),
+                child: const Text('ຍົກເລີກ'),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  controller.clearCart();
+                  Get.back();
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.error,
+                ),
+                child: const Text('ລ້າງ'),
+              ),
+            ],
           ),
-          ElevatedButton(
-            onPressed: () {
-              controller.clearCart();
-              Get.back();
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.error,
-            ),
-            child: const Text('ລ້າງ'),
-          ),
-        ],
-      ),
     );
   }
 }
-
